@@ -63,7 +63,7 @@
             shellHook = ''
               export SHELL=/run/current-system/sw/bin/bash
 
-              export PATH="$HOME/.config/composer/vendor/bin:$PATH"
+              export PATH="./vendor/bin/:$HOME/.config/composer/vendor/bin:$PATH"
             '';
           };
 
