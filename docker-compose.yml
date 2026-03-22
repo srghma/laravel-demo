@@ -1,0 +1,47 @@
+services:
+    pgsql:
+        image: 'postgres:18'
+        ports:
+            - '5432:5432'
+        environment:
+            POSTGRES_DB: example_app
+            POSTGRES_USER: db_user
+            POSTGRES_PASSWORD: db_password
+        volumes:
+          - 'pgsql-data:/var/lib/postgresql'
+        healthcheck:
+            test:
+                - CMD
+                - pg_isready
+                - '-q'
+                - '-d'
+                - example_app
+                - '-U'
+                - db_user
+            retries: 3
+            timeout: 5s
+    redis:
+        image: 'redis:alpine'
+        ports:
+            - '6379:6379'
+        volumes:
+            - 'redis-data:/data'
+        healthcheck:
+            test:
+                - CMD
+                - redis-cli
+                - ping
+            retries: 3
+            timeout: 5s
+    mailpit:
+        image: axllent/mailpit
+        ports:
+            - '1025:1025'
+            - '8025:8025'
+volumes:
+    pgsql-data: null
+    redis-data: null
+    sail-pgsql:
+        driver: local
+    sail-redis:
+        driver: local
