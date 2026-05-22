@@ -58,6 +58,7 @@
               php.packages.phpinsights
               php.packages.phpmd
               php
+              pkgs.phpactor
             ];
 
             shellHook = ''
